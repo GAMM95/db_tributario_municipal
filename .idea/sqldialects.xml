@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="SqlDialectMappings">
+    <file url="file://$PROJECT_DIR$/function/categoria/fn_ruc_valido.sql" dialect="TSQL" />
+    <file url="file://$PROJECT_DIR$/function/seguridad/fn_armar_auditoria.sql" dialect="TSQL" />
+    <file url="file://$PROJECT_DIR$/store/persona/sp_persona.sql" dialect="TSQL" />
+    <file url="file://$PROJECT_DIR$/store/seguridad/sp_auditoria.sql" dialect="TSQL" />
+    <file url="file://$PROJECT_DIR$/store/seguridad/sp_usuarios.sql" dialect="TSQL" />
+    <file url="file://$PROJECT_DIR$/store/ubicacion/sp_sectores.sql" dialect="TSQL" />
+    <file url="file://$PROJECT_DIR$/views/persona/vw_persona.sql" dialect="TSQL" />
+    <file url="file://$PROJECT_DIR$/views/persona/vw_persona_detalle.sql" dialect="TSQL" />
+    <file url="file://$PROJECT_DIR$/views/seguridad/vw_usuario.sql" dialect="TSQL" />
+    <file url="file://$PROJECT_DIR$/views/ubicacion/vw_barrio.sql" dialect="TSQL" />
+    <file url="file://$PROJECT_DIR$/views/ubicacion/vw_sector.sql" dialect="TSQL" />
+  </component>
+</project>
