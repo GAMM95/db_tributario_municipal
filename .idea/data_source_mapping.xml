@@ -3,6 +3,7 @@
   <component name="DataSourcePerFileMappings">
     <file url="file://$PROJECT_DIR$/function/categoria/fn_ruc_valido.sql" value="048a9ef5-4829-4596-961d-b4aff62c27c0" />
     <file url="file://$PROJECT_DIR$/function/seguridad/fn_armar_auditoria.sql" value="048a9ef5-4829-4596-961d-b4aff62c27c0" />
+    <file url="file://$PROJECT_DIR$/script/sistema_tributario_municipal.sql" value="048a9ef5-4829-4596-961d-b4aff62c27c0" />
     <file url="file://$PROJECT_DIR$/store/persona/sp_persona.sql" value="048a9ef5-4829-4596-961d-b4aff62c27c0" />
     <file url="file://$PROJECT_DIR$/store/seguridad/sp_auditoria.sql" value="048a9ef5-4829-4596-961d-b4aff62c27c0" />
     <file url="file://$PROJECT_DIR$/store/seguridad/sp_usuarios.sql" value="048a9ef5-4829-4596-961d-b4aff62c27c0" />

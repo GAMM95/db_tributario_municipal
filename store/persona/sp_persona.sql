@@ -97,11 +97,10 @@ BEGIN
         /********** TIPO 3: BUSCAR **********/
         IF @Tipo = 3
             BEGIN
-                SET @Patron = CASE
-                                  WHEN @Buscar IS NULL THEN NULL
-                                  ELSE N'%' +
-                                       REPLACE(REPLACE(REPLACE(@Buscar, N'\', N'\\'), N'%', N'\%'), N'_', N'\_') +
-                                       N'%' END;
+                SET @Patron = IIF(@Buscar IS NULL, NULL, N'%' +
+                                                         REPLACE(REPLACE(REPLACE(@Buscar, N'\', N'\\'), N'%', N'\%'),
+                                                                 N'_', N'\_') +
+                                                         N'%');
 
                 IF NOT EXISTS (SELECT 1
                                FROM per.vw_persona v
@@ -460,3 +459,121 @@ BEGIN
     END CATCH
 END;
 GO
+
+
+
+DECLARE @Mensaje NVARCHAR(500);
+DECLARE @Respuesta INT;
+
+EXEC per.sp_personas
+     @Tipo = 1,
+     @TipoPersona = 'N',
+     @IdTipoDocumento = 1,
+     @NumeroDocumento = '70555743',
+     @ApellidoPaterno = N'MANTILLA',
+     @ApellidoMaterno = N'MIÑANO',
+     @Nombres = N'JHONATAN',
+     @FechaNacimiento = '1995-03-19',
+     @Sexo = 'M',
+     @IdEstadoCivil = 1,
+     @Usuario = 1,
+     @Mensaje = @Mensaje OUTPUT,
+     @Respuesta = @Respuesta OUTPUT;
+
+SELECT @Respuesta AS Respuesta,
+       @Mensaje   AS Mensaje;
+
+
+
+DECLARE @Mensaje NVARCHAR(500);
+DECLARE @Respuesta INT;
+
+EXEC per.sp_personas
+    @Tipo = 2,
+    @IdPersona = 1,
+    @TipoPersona = 'N',
+    @IdTipoDocumento = 1,
+    @NumeroDocumento = '70555743',
+    @ApellidoPaterno = N'MANTILLA',
+    @ApellidoMaterno = N'MIÑANO',
+    @Nombres = N'JHONATAN ALBERTO',
+    @FechaNacimiento = '1995-03-19',
+    @Sexo = 'M',
+    @IdEstadoCivil = 2,
+    @FechaFallecimiento = NULL,
+    @Usuario = 1,
+    @Mensaje = @Mensaje OUTPUT,
+    @Respuesta = @Respuesta OUTPUT;
+
+SELECT
+    @Respuesta AS Respuesta,
+    @Mensaje AS Mensaje;
+
+
+DECLARE @Mensaje NVARCHAR(500);
+DECLARE @Respuesta INT;
+
+EXEC per.sp_personas
+    @Tipo = 3,
+    @Buscar = 'MANTILLA',
+    @TipoPersona = 'N',
+    @Activo = 1,
+    @Mensaje = @Mensaje OUTPUT,
+    @Respuesta = @Respuesta OUTPUT;
+
+SELECT @Respuesta AS Respuesta,
+       @Mensaje AS Mensaje;
+
+
+DECLARE @Mensaje NVARCHAR(500);
+DECLARE @Respuesta INT;
+
+EXEC per.sp_personas
+    @Tipo = 4,
+    @IdPersona = 1,
+    @Activo = 1,
+    @Usuario = 1,
+    @Mensaje = @Mensaje OUTPUT,
+    @Respuesta = @Respuesta OUTPUT;
+
+SELECT
+    @Respuesta AS Respuesta,
+    @Mensaje AS Mensaje;
+
+
+
+DECLARE @Mensaje NVARCHAR(500);
+DECLARE @Respuesta INT;
+
+EXEC per.sp_personas
+    @Tipo = 4,
+    @IdPersona = 1,
+    @Activo = 0,
+    @Usuario = 1,
+    @Mensaje = @Mensaje OUTPUT,
+    @Respuesta = @Respuesta OUTPUT;
+
+SELECT
+    @Respuesta AS Respuesta,
+    @Mensaje AS Mensaje;
+
+
+
+DECLARE @Mensaje NVARCHAR(500);
+DECLARE @Respuesta INT;
+
+EXEC per.sp_personas
+    @Tipo = 5,
+    @IdPersona = 1,
+    @Usuario = 1,
+    @Mensaje = @Mensaje OUTPUT,
+    @Respuesta = @Respuesta OUTPUT;
+
+SELECT
+    @Respuesta AS Respuesta,
+    @Mensaje AS Mensaje;
+
+
+
+
+select * from seg.auditoria

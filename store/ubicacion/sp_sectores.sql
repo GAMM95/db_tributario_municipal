@@ -24,7 +24,7 @@ BEGIN
     DECLARE @TranPropia BIT = 0;
     -- valores actuales (antes) y nuevos (después), con el texto legible de los catálogos
     DECLARE @DistritoActual INT, @DistritoTxtActual NVARCHAR(80), @TipoActual TINYINT, @TipoTxtActual NVARCHAR(50),
-        @CodigoActual VARCHAR(6), @NombreActual NVARCHAR(80), @ActivoActual BIT;
+        @NombreActual NVARCHAR(80), @ActivoActual BIT;
     DECLARE @DistritoTxt NVARCHAR(80), @TipoTxt NVARCHAR(50), @ActivoNuevo BIT;
     DECLARE @Patron NVARCHAR(200);
 
@@ -48,14 +48,17 @@ BEGIN
 
                 IF NOT EXISTS (SELECT 1
                                FROM ubi.vw_sector v
-                               WHERE (@Patron IS NULL OR
-                                      v.nombre LIKE @Patron ESCAPE N'\'LIKE @Patron ESCAPE N'\')
+                               WHERE (@Patron IS NULL OR v.nombre LIKE @Patron ESCAPE N'\')
                                  AND (@Activo IS NULL OR v.activo = @Activo))
                     THROW 50110, N'No se encontraron coincidencias.', 1;
 
-                SELECT v.id_sector, v.nombre, v.distrito, v.tipo_unidad_urbana, v.activo
+                SELECT v.id_sector,
+                       v.nombre,
+                       v.distrito,
+                       v.tipo_unidad_urbana,
+                       v.activo
                 FROM ubi.vw_sector v
-                WHERE (@Patron IS NULL OR v.nombre LIKE @Patron ESCAPE N'\' LIKE @Patron ESCAPE N'\')
+                WHERE (@Patron IS NULL OR v.nombre LIKE @Patron ESCAPE N'\')
                   AND (@Activo IS NULL OR v.activo = @Activo)
                 ORDER BY v.nombre;
 
@@ -68,7 +71,7 @@ BEGIN
         IF @Tipo = 1
             BEGIN
                 IF @IdDistrito IS NULL OR @IdTipoUnidadUrbana IS NULL OR @Nombre IS NULL
-                    THROW 50102, N'Distrito, tipo de unidad urbana, código y nombre son obligatorios.', 1;
+                    THROW 50102, N'Distrito, tipo de unidad urbana y nombre son obligatorios.', 1;
 
                 SELECT @DistritoTxt = nombre FROM ubi.distrito WHERE id_distrito = @IdDistrito;
                 IF @@ROWCOUNT = 0
@@ -77,8 +80,6 @@ BEGIN
                 IF @@ROWCOUNT = 0
                     THROW 50104, N'El tipo de unidad urbana no existe.', 1;
 
-                IF EXISTS (SELECT 1 FROM ubi.sector WHERE id_distrito = @IdDistrito)
-                    THROW 50105, N'El código del sector ya está registrado en el distrito.', 1;
                 IF EXISTS (SELECT 1 FROM ubi.sector WHERE id_distrito = @IdDistrito AND nombre = @Nombre)
                     THROW 50106, N'El nombre del sector ya está registrado en el distrito.', 1;
 
@@ -262,7 +263,6 @@ DECLARE @Msg NVARCHAR(500), @Ok INT;
          @Tipo = 1,
          @IdDistrito = 1,
          @IdTipoUnidadUrbana = 1,
-         @Codigo = 'S01',
          @Nombre = N'Sector Norte',
          @Usuario = 1,
          @Mensaje = @Msg OUTPUT,

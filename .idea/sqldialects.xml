@@ -3,6 +3,7 @@
   <component name="SqlDialectMappings">
     <file url="file://$PROJECT_DIR$/function/categoria/fn_ruc_valido.sql" dialect="TSQL" />
     <file url="file://$PROJECT_DIR$/function/seguridad/fn_armar_auditoria.sql" dialect="TSQL" />
+    <file url="file://$PROJECT_DIR$/script/sistema_tributario_municipal.sql" dialect="TSQL" />
     <file url="file://$PROJECT_DIR$/store/persona/sp_persona.sql" dialect="TSQL" />
     <file url="file://$PROJECT_DIR$/store/seguridad/sp_auditoria.sql" dialect="TSQL" />
     <file url="file://$PROJECT_DIR$/store/seguridad/sp_usuarios.sql" dialect="TSQL" />
